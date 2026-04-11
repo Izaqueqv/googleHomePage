@@ -5,73 +5,79 @@
   font-family: "Google Sans", sans-serif;
 }
 
-.header {
+header {
   display: flex;
   justify-content: space-between;
+  gap: 20px;
 
   margin-top: 20px;
   margin-left: 20px;
   margin-right: 20px;
 }
 
-.header .left {
+header .left {
   display: flex;
   gap: 20px;
 }
 
-.header .left button {
+header .left button {
   border: none;
   background: none;
   cursor: pointer;
 }
 
-.header .left button:hover {
+header .left button:hover {
   text-decoration: underline;
   transition: 0.1s;
 }
 
-.header .right {
+header .right {
   display: flex;
   align-items: center;
   gap: 20px;
 }
 
-.header .right button {
+header .right button {
   border: none;
   background: none;
   cursor: pointer;
 }
 
-.header .right .gmail:hover {
+header .right .gmail:hover {
   text-decoration: underline;
 }
 
-.header .right .images:hover {
+header .right .images:hover {
   text-decoration: underline;
 }
 
-.header .right .material-symbols-outlined {
+header .right .material-symbols-outlined {
   display: flex;
   align-items: center;
   padding: 7px;
 }
 
-.header .right .material-symbols-outlined:hover {
-  background-color: rgb(143, 142, 142);
-  border-radius: 50%;
-  transition: 0.1s;
+header .right .material-symbols-outlined {
+  transition: 0.3s;
 }
 
-.header .right .singIn {
+header .right .material-symbols-outlined:hover {
+  background-color: rgb(143, 142, 142);
+  border-radius: 50%;
+  transition: 0.3s;
+}
+
+header .right .signIn {
   color: white;
   border-radius: 3px;
   background-color: cornflowerblue;
   padding: 7px;
+  transition: 0.3s;
 }
 
-.header .right .singIn:hover {
+header .right .signIn:hover {
   opacity: 80%;
-  transition: 0.1s;
+  transition: 0.3s;
 }
 
 .main {
@@ -85,7 +91,7 @@
 
 .main .logo {
   display: flex;
-  font-size: 80px;
+  font-size: clamp(50px, 8vw, 80px);
   font-weight: 600;
   margin-bottom: 50px;
   pointer-events: none;
@@ -111,23 +117,25 @@
   position: relative;
   display: flex;
   align-items: center;
+  margin-bottom: 10px;
 }
 
 .main .searchBar .search-icon {
   position: absolute;
-  bottom: 35px;
+  top: 50%;
+  transform: translateY(-50%);
   left: 20px;
   font-size: 22px;
 }
 
 .main .searchBar input {
   height: 45px;
-  width: 500px;
+  width: clamp(260px, 50vw, 500px);
+  font-size: clamp(14px, 1.2vw, 15px);
   padding-left: 55px;
   border: 1px solid grey;
   border-radius: 25px;
   color: #202124;
-  margin-bottom: 25px;
 }
 
 .main .searchBar input::placeholder {
@@ -142,8 +150,26 @@
 .main .searchActions button {
   color: grey;
   font-weight: 400;
-  padding: 10px 13px;
+  font-size: clamp(12px, 1.2vw, 15px);
+  padding: 10px;
   border: none;
   border-radius: 5px;
   cursor: pointer;
+}
+
+@media (max-width: 350px) {
+  header {
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 380px) {
+  header .right .signIn {
+    background: none;
+    color: black;
+  }
+  header .right .signIn:hover {
+    text-decoration: underline;
+  }
 }
